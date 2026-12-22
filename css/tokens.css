@@ -1,0 +1,221 @@
+/* ==========================================================================
+   AngkorHub (អង្គរហាប់) — Design Tokens & Khmer Typography
+   Dark charcoal + deep navy + royal indigo/blue + subtle Angkor gold accents
+   ========================================================================== */
+
+:root {
+  color-scheme: dark light;
+
+  /* Typography */
+  --font-sans: "Kantumruy Pro", "Inter", "Noto Sans Khmer", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing & Sizing */
+  --rail-w: 72px;
+  --sidebar-w: 268px;
+  --members-w: 248px;
+  --topbar-h: 58px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-med: 240ms;
+  --dur-slow: 360ms;
+
+  /* Brand & Semantic Accents */
+  --accent: #6c63ff;
+  --accent-hover: #7c74ff;
+  --accent-soft: rgba(108, 99, 255, 0.16);
+  --accent-blue: #3b82f6;
+  --accent-blue-soft: rgba(59, 130, 246, 0.16);
+  --accent-gold: #e5b95c;
+  --accent-gold-soft: rgba(229, 185, 92, 0.15);
+  --accent-gradient: linear-gradient(135deg, #6c63ff 0%, #4f6ef7 55%, #3b82f6 100%);
+  --angkor-gradient: linear-gradient(135deg, #6c63ff 0%, #3b82f6 65%, #e5b95c 100%);
+
+  --status-online: #22c55e;
+  --status-idle: #f59e0b;
+  --status-dnd: #ef4444;
+  --status-offline: #64748b;
+
+  --danger: #f43f5e;
+  --danger-soft: rgba(244, 63, 94, 0.14);
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.14);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.14);
+
+  /* Dark Theme (Default) */
+  --bg-rail: #0b0f19;
+  --bg-sidebar: #111726;
+  --bg-main: #151c2e;
+  --bg-surface: #1b2339;
+  --bg-elevated: #222c46;
+  --bg-hover: rgba(148, 163, 184, 0.09);
+  --bg-active: rgba(108, 99, 255, 0.18);
+  --bg-input: #0e1422;
+  --bg-message-hover: rgba(255, 255, 255, 0.025);
+  --bg-mention: rgba(229, 185, 92, 0.08);
+  --bg-glass: rgba(17, 23, 38, 0.82);
+
+  --border-subtle: rgba(148, 163, 184, 0.11);
+  --border-strong: rgba(148, 163, 184, 0.22);
+  --border-focus: rgba(108, 99, 255, 0.65);
+
+  --text-primary: #eef2ff;
+  --text-secondary: #b4bdd1;
+  --text-muted: #7c88a3;
+  --text-on-accent: #ffffff;
+
+  --shadow-sm: 0 2px 8px rgba(4, 8, 18, 0.28);
+  --shadow-md: 0 10px 30px rgba(4, 8, 18, 0.42);
+  --shadow-lg: 0 24px 64px rgba(2, 6, 16, 0.62);
+  --shadow-glow: 0 0 0 1px rgba(108, 99, 255, 0.25), 0 8px 28px rgba(108, 99, 255, 0.22);
+
+  --scrollbar-thumb: rgba(148, 163, 184, 0.24);
+  --scrollbar-thumb-hover: rgba(148, 163, 184, 0.42);
+}
+
+/* Light Theme Override */
+html[data-theme="light"] {
+  --bg-rail: #e7ecf6;
+  --bg-sidebar: #f1f4fa;
+  --bg-main: #ffffff;
+  --bg-surface: #f4f6fb;
+  --bg-elevated: #ffffff;
+  --bg-hover: rgba(30, 41, 59, 0.06);
+  --bg-active: rgba(108, 99, 255, 0.12);
+  --bg-input: #eef2f8;
+  --bg-message-hover: rgba(15, 23, 42, 0.025);
+  --bg-mention: rgba(229, 185, 92, 0.12);
+  --bg-glass: rgba(255, 255, 255, 0.88);
+
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.18);
+  --shadow-glow: 0 0 0 1px rgba(108, 99, 255, 0.22), 0 8px 24px rgba(108, 99, 255, 0.16);
+
+  --scrollbar-thumb: rgba(15, 23, 42, 0.18);
+  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.34);
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.6;
+  background: var(--bg-rail);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+a {
+  color: var(--accent-blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img, svg {
+  display: block;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Modern Custom Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+/* Utility classes */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hidden,
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
